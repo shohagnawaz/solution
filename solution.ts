@@ -1,4 +1,4 @@
-const formatValue = (value: any) => {
+const formatValue = (value: unknown) => {
     if(typeof value === "string") {
         const result = value.toUpperCase();
         return result;
@@ -11,5 +11,8 @@ const formatValue = (value: any) => {
         return !value;
     }
 }
-const result= formatValue(true);
+const result= formatValue("Nawaz");
+
+
+
 
