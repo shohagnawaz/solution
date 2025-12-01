@@ -10,7 +10,7 @@ function formatValue (value: unknown) {
     else if(typeof value === "boolean") {
         return !value;
     }
-}
+};
 formatValue("Nawaz");
 
 
@@ -25,7 +25,7 @@ function getLength(value: string | any[]): number {
         return result;
     }
     return 0;
-}
+};
 getLength([10, 20, 30, 40]);
 
 
@@ -43,7 +43,7 @@ class Person {
         const result = [`Name: ${this.name}, Age: ${this.age}`];
         return result;
     }
-}
+};
 const person1 = new Person("John Doe", 30);
 person1.getDetails();
 const person2 = new Person("Alice", 25)
@@ -54,16 +54,16 @@ person2.getDetails();
 interface Item {
     title: string;
     rating: number;
-}
+};
 const book = [
     { title: 'Book A', rating: 4.5 },
     { title: 'Book B', rating: 3.2 },
     { title: 'Book C', rating: 5.0 },
-]
+];
 const filterByRating = (items: Item[]) : Item[] => {
     const result = items.filter(item => item.rating >=4);
     return result;
-}
+};
 filterByRating(book);
 
 
@@ -73,7 +73,7 @@ interface User {
     name: string;
     email: string;
     isActive: boolean;
-}
+};
 const users : User[] = [
   { id: 1, name: 'Rakib', email: 'rakib@example.com', isActive: true },
   { id: 2, name: 'Asha', email: 'asha@example.com', isActive: false },
@@ -82,11 +82,36 @@ const users : User[] = [
 const filterActiveUsers = (items: User[]) : User[] => {
     const result = items.filter(item => item.isActive === true);
     return result;
-}
+};
 filterActiveUsers(users);
 
 
 
+interface Book {
+    title: string;
+    author: string;
+    publishedYear: number;
+    isAvailable: boolean;
+};
+const myBook: Book = {
+    title: 'The Great Gatsby',
+    author: 'F. Scott Fitzgerald',
+    publishedYear: 1925,
+    isAvailable: true,
+};
+const printBookDetails = (book: Book) => {
+    const bookIsAvailable = book.isAvailable ? "Yes" : "No";
+    const result = (`Title: ${book.title}, Author: ${book.author}, Published: ${book.publishedYear}, Available: ${bookIsAvailable}`);
+    return result;
+};
+printBookDetails(myBook);
 
 
 
+function getUniqueValues(array1: (string | number)[], array2: (string | number)[]) {
+    return Array.from(new Set([...array1, ...array2]));    
+};
+
+const array1 = [1, 2, 3, 4, 5];
+const array2 = [3, 4, 5, 6, 7];
+getUniqueValues(array1, array2);
