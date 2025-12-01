@@ -1,4 +1,4 @@
-const formatValue = (value: unknown) => {
+function formatValue (value: unknown) {
     if(typeof value === "string") {
         const result = value.toUpperCase();
         return result;
@@ -11,7 +11,81 @@ const formatValue = (value: unknown) => {
         return !value;
     }
 }
-const result= formatValue("Nawaz");
+formatValue("Nawaz");
+
+
+
+function getLength(value: string | any[]): number {
+    if(typeof value === "string") {
+        const result = value.length;
+        return result
+    }
+    else if(Array.isArray(value)) {
+        const result = value.length;
+        return result;
+    }
+    return 0;
+}
+getLength([10, 20, 30, 40]);
+
+
+
+class Person {
+    name: string;
+    age: number;
+
+    constructor(name: string, age: number) {
+        this.name = name;
+        this.age = age
+    }
+
+    getDetails() {
+        const result = [`Name: ${this.name}, Age: ${this.age}`];
+        return result;
+    }
+}
+const person1 = new Person("John Doe", 30);
+person1.getDetails();
+const person2 = new Person("Alice", 25)
+person2.getDetails();
+
+
+
+interface Item {
+    title: string;
+    rating: number;
+}
+const book = [
+    { title: 'Book A', rating: 4.5 },
+    { title: 'Book B', rating: 3.2 },
+    { title: 'Book C', rating: 5.0 },
+]
+const filterByRating = (items: Item[]) : Item[] => {
+    const result = items.filter(item => item.rating >=4);
+    return result;
+}
+filterByRating(book);
+
+
+
+interface User {
+    id: number;
+    name: string;
+    email: string;
+    isActive: boolean;
+}
+const users : User[] = [
+  { id: 1, name: 'Rakib', email: 'rakib@example.com', isActive: true },
+  { id: 2, name: 'Asha', email: 'asha@example.com', isActive: false },
+  { id: 3, name: 'Rumi', email: 'rumi@example.com', isActive: true },
+];
+const filterActiveUsers = (items: User[]) : User[] => {
+    const result = items.filter(item => item.isActive === true);
+    return result;
+}
+filterActiveUsers(users);
+
+
 
 
 
