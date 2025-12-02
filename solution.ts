@@ -147,7 +147,4 @@ const  calculateTotalPrice = (products: Product[]): number => {
 
   return total;
 };
-const result = calculateTotalPrice(products);
-console.log(result);
-
-
+calculateTotalPrice(products);
