@@ -115,3 +115,39 @@ function getUniqueValues(array1: (string | number)[], array2: (string | number)[
 const array1 = [1, 2, 3, 4, 5];
 const array2 = [3, 4, 5, 6, 7];
 getUniqueValues(array1, array2);
+
+
+
+interface Product {
+    name: string;
+    price: number;
+    quantity: number;
+    discount?: number;
+};
+const products = [
+    { name: 'Pen', price: 10, quantity: 2 },
+    { name: 'Notebook', price: 25, quantity: 3, discount: 10 },
+    { name: 'Bag', price: 50, quantity: 1, discount: 20 },
+];
+const  calculateTotalPrice = (products: Product[]): number => {
+    if (products.length === 0) {
+        return 0;
+    }
+
+    const total = products.reduce((accumulator, product) => {
+        let productTotal = product.price * product.quantity;
+
+        if (product.discount !== undefined) {
+        const discountAmount = productTotal * (product.discount / 100);
+        productTotal -= discountAmount;
+        }
+
+        return accumulator + productTotal;
+    }, 0);
+
+  return total;
+};
+const result = calculateTotalPrice(products);
+console.log(result);
+
+
